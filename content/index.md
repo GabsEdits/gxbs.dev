@@ -6,8 +6,8 @@ layout: home
 ---
 
 <section class="home-intro" id="about" aria-label="About me" tabindex="-1">
-  <p><strong>Software Engineer and open-source contributor,</strong> based in Moldova. I design and build software, mostly for the web.</p>
-  <p>I care about making the web feel intuitive, with thoughtful interfaces and a clean, minimal design.</p>
+  <p><strong>Software Engineer and open-source contributor,</strong> based in Moldova. I design and build software across the web, machine learning and robotics.</p>
+  <p>I care about making complex things feel simple through thoughtful engineering and clean, minimal design.</p>
 </section>
 
 <section class="home-work" aria-labelledby="work-heading">
