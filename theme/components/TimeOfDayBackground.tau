@@ -6,4 +6,35 @@
     <img class="cloud-detail" src="/assets/{assets['clouds.png']}" alt="" decoding="sync" />
     <img class="cloud-soft" src="/assets/{assets['clouds.png']}" alt="" decoding="sync" />
   </div>
+  <svg class="winter-snow" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="winter-soft-flake">
+        <stop stop-color="currentColor" stop-opacity="0.9" />
+        <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+      </radialGradient>
+      <pattern id="winter-fine-snow" width="353" height="317" patternUnits="userSpaceOnUse">
+        <g fill="currentColor">
+          <ellipse cx="19" cy="37" rx="0.95" ry="1.1" opacity="0.62" />
+          <ellipse cx="185" cy="151" rx="0.6" ry="0.8" opacity="0.7" />
+          <ellipse cx="65" cy="13" rx="1.05" ry="1.2" opacity="0.85" />
+          <ellipse cx="227" cy="193" rx="0.7" ry="0.8" opacity="0.55" />
+          <ellipse cx="104" cy="91" rx="0.65" ry="0.55" opacity="0.62" />
+          <ellipse cx="321" cy="139" rx="1.05" ry="0.8" opacity="0.73" />
+          <ellipse cx="277" cy="268" rx="0.8" ry="1.15" opacity="0.72" />
+          <ellipse cx="135" cy="233" rx="0.6" ry="0.65" opacity="0.52" />
+        </g>
+      </pattern>
+      <pattern id="winter-near-snow" width="541" height="419" patternUnits="userSpaceOnUse">
+        <g fill="url(#winter-soft-flake)">
+          <ellipse cx="128" cy="145" rx="3.6" ry="4.5" opacity="0.55" />
+          <ellipse cx="474" cy="314" rx="5.1" ry="4.3" opacity="0.66" />
+          <ellipse cx="340" cy="212" rx="3.2" ry="3.6" opacity="0.58" />
+          <ellipse cx="304" cy="48" rx="2.5" ry="3.6" opacity="0.6" />
+        </g>
+        <path d="M58 332v5m-2.2-3.75 4.4 2.5m0-2.5-4.4 2.5" fill="none" stroke="currentColor" stroke-width="0.65" opacity="0.5" />
+      </pattern>
+    </defs>
+    <rect class="winter-snow-fine" fill="url(#winter-fine-snow)" />
+    <rect class="winter-snow-near" fill="url(#winter-near-snow)" />
+  </svg>
 </div>

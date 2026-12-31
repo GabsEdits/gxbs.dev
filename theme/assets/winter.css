@@ -1,0 +1,68 @@
+:root,
+:root.mode-afternoon {
+  background-color: #a6bfd6;
+  --horizon: #e5edf4;
+  --cloud-filter: saturate(0.55);
+  --bounce-light: #e3edf7;
+}
+
+:root.mode-morning {
+  background-color: #adc1d7;
+  --horizon: #f0e5e5;
+  --cloud-filter: saturate(0.65);
+  --bounce-light: #f1e7ec;
+}
+
+:root.mode-evening {
+  background-color: #a6aec4;
+  --horizon: #e6cfda;
+  --cloud-filter: saturate(0.75);
+  --bounce-light: #eee1ed;
+}
+
+:root.mode-night {
+  background-color: #111a31;
+  --horizon: #263956;
+}
+
+.winter-snow {
+  position: absolute;
+  inset: 0;
+  color: #f4faff;
+  mask-image: linear-gradient(#000, #000 55%, #0008);
+}
+
+.winter-snow rect {
+  width: calc(100% - var(--snow-drift));
+  height: calc(100% - var(--snow-drop));
+}
+
+/* Smaller flakes stay sharper, with softer flakes closer to the viewer. */
+.winter-snow-fine {
+  --snow-drift: -22px;
+  --snow-drop: -78px;
+}
+
+.winter-snow-near {
+  --snow-drift: -38px;
+  --snow-drop: -115px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .winter-snow rect {
+    animation: winter-settle 4.8s ease-out;
+  }
+
+  @keyframes winter-settle {
+    from {
+      opacity: 0;
+      transform: translate(var(--snow-drift), var(--snow-drop));
+    }
+    25% {
+      opacity: 1;
+    }
+    to {
+      transform: translate(0, 0);
+    }
+  }
+}
