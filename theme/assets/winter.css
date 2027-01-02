@@ -29,40 +29,66 @@
   position: absolute;
   inset: 0;
   color: #f4faff;
-  mask-image: linear-gradient(#000, #000 55%, #0008);
+  pointer-events: none;
+  mask-image: linear-gradient(#000, #000 65%, #0009);
 }
 
 .winter-snow rect {
-  width: calc(100% - var(--snow-drift));
-  height: calc(100% - var(--snow-drop));
+  width: calc(100% + 64px);
+  height: calc(100% + var(--snow-tile));
 }
 
-/* Smaller flakes stay sharper, with softer flakes closer to the viewer. */
+/* Travel exactly one pattern tile per fall so the restart is invisible. */
 .winter-snow-fine {
-  --snow-drift: -22px;
-  --snow-drop: -78px;
+  --snow-tile: 491px;
+  --snow-fall: 48s;
+  --snow-phase: -14s;
+  --snow-sway: 19s;
+  --snow-drift: 9px;
+}
+
+.winter-snow-mid {
+  --snow-tile: 593px;
+  --snow-fall: 32s;
+  --snow-phase: -9s;
+  --snow-sway: 14s;
+  --snow-drift: -18px;
 }
 
 .winter-snow-near {
-  --snow-drift: -38px;
-  --snow-drop: -115px;
+  --snow-tile: 739px;
+  --snow-fall: 25s;
+  --snow-phase: -3s;
+  --snow-sway: 11s;
+  --snow-drift: 28px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .winter-snow rect {
-    animation: winter-settle 4.8s ease-out;
+  .winter-snow-layer {
+    animation: winter-sway var(--snow-sway) ease-in-out infinite alternate;
+    animation-delay: var(--snow-phase);
   }
 
-  @keyframes winter-settle {
+  .winter-snow rect {
+    animation: winter-fall var(--snow-fall) linear infinite;
+    animation-delay: var(--snow-phase);
+  }
+
+  @keyframes winter-fall {
     from {
-      opacity: 0;
-      transform: translate(var(--snow-drift), var(--snow-drop));
-    }
-    25% {
-      opacity: 1;
+      transform: translateY(calc(-1 * var(--snow-tile)));
     }
     to {
-      transform: translate(0, 0);
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes winter-sway {
+    from {
+      transform: translateX(calc(-1 * var(--snow-drift) / 2));
+    }
+    to {
+      transform: translateX(var(--snow-drift));
     }
   }
 }
